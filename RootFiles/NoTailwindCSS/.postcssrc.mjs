@@ -8,8 +8,11 @@ export default function (ctx) {
             autoprefixer: true,
             cssnano: ctx.minify
                 ? {
-                      preset: ["default", { discardComments: { removeAll: true }, svgo: false, calc: false }],
-                  }
+                    disable: ["calc"],
+                    options: {
+                        discardComments: { removeAll: true },
+                    },
+                }
                 : false,
             "postcss-reporter": {
                 clearReportedMessages: true,
